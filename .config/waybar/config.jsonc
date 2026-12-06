@@ -10,6 +10,7 @@
         "image#localsend",
         "image#t3code",
         "image#pi",
+        "image#docker",
         "image#octo",
         "image#slack",
         "image#obsidian",
@@ -130,6 +131,12 @@
         "size": 16,
         "interval": 3,
         "on-click": "~/.config/waybar/scripts/dock-apps.py launch pi"
+    },
+    "image#docker": {
+        "exec": "~/.config/waybar/scripts/dock-icons.py docker",
+        "size": 16,
+        "interval": 5,
+        "on-click": "~/.config/waybar/scripts/docker-compose.py menu"
     },
     "image#octo": {
         "exec": "~/.config/waybar/scripts/dock-icons.py octo",

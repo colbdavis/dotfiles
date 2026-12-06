@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = {'tailscale':'tailscale-status.sh', 'syncthing':'syncthing-status.sh', 'protonvpn':'vpn-status.sh', 'localsend':'localsend-status.sh', 'vms':'vms-status.sh'}
+SCRIPTS = {'docker':'docker-compose.py', 'tailscale':'tailscale-status.sh', 'syncthing':'syncthing-status.sh', 'protonvpn':'vpn-status.sh', 'localsend':'localsend-status.sh', 'vms':'vms-status.sh'}
 app = sys.argv[1]
 command = [str(ROOT / 'scripts' / SCRIPTS[app])] if app in SCRIPTS else [str(ROOT / 'scripts/dock-apps.py'), 'status', app]
 try:
