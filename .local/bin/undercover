@@ -59,6 +59,13 @@ start_undercover_waybar() {
     echo $! >"$STATE/waybar.pid"
 }
 
+set_wallpaper() {
+    local image="$1"
+    [[ -r "$image" ]] || { echo "undercover: wallpaper not readable: $image" >&2; return 1; }
+    pkill -x wbg 2>/dev/null || true
+    setsid wbg "$image" >"$STATE/wbg.log" 2>&1 </dev/null &
+}
+
 enable() {
     mkdir -p "$STATE"
     if is_on; then
@@ -69,7 +76,9 @@ enable() {
     fi
     rm -f "$STATE"/*
 
+    [[ -r "$HOME/Pictures/wallpapers/Windows-11-dark.jpg" ]] || { echo "undercover: wallpaper not found" >&2; return 1; }
     apply_hypr
+    set_wallpaper "$HOME/Pictures/wallpapers/Windows-11-dark.jpg"
 
     local pid
     for pid in $(normal_waybar_pids); do
@@ -90,6 +99,8 @@ disable() {
     fi
 
     hyprctl reload config-only >/dev/null
+    mkdir -p "$STATE"
+    set_wallpaper "$HOME/Pictures/wallpapers/wall.png"
 
     # Relaunch the normal bar exactly as it was, through Hyprland, like autostart.
     if [[ -z "$(normal_waybar_pids)" ]]; then
