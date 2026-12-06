@@ -19,10 +19,32 @@ echo "(1) Update with paru
 "
 
 paru
+PARU_STATUS=$?
+if [ "$PARU_STATUS" -ne 0 ]; then
+    printf 'Error: paru update failed (exit code %s).\n' "$PARU_STATUS" >&2
+fi
 
 echo "
 (2) Update Flatpaks
 "
 
 flatpak update
+FLATPAK_STATUS=$?
+if [ "$FLATPAK_STATUS" -ne 0 ]; then
+    printf 'Error: Flatpak update failed (exit code %s).\n' "$FLATPAK_STATUS" >&2
+fi
+
+printf '\n(3) Generate and send package inventory\n\n'
+"$HOME/.local/bin/send-state.sh"
+INVENTORY_STATUS=$?
+if [ "$INVENTORY_STATUS" -ne 0 ]; then
+    printf 'Error: inventory generation/upload failed (exit code %s); see diagnostic above.\n' "$INVENTORY_STATUS" >&2
+fi
+
+if [ "$PARU_STATUS" -ne 0 ] || [ "$FLATPAK_STATUS" -ne 0 ] || [ "$INVENTORY_STATUS" -ne 0 ]; then
+    printf '\nCompleted with errors: paru=%s, flatpak=%s, inventory=%s.\n' \
+        "$PARU_STATUS" "$FLATPAK_STATUS" "$INVENTORY_STATUS" >&2
+    exit 1
+fi
+printf '\nUpdates and inventory upload completed successfully.\n'
 
