@@ -164,11 +164,11 @@ window#waybar {
 #memory,
 #custom-battery,
 #network,
-#clock {
+#custom-clock {
     padding: 0 10px;
     margin: 0 2px;
 }
 
-#clock {
+#custom-clock {
     font-weight: bold;
 }

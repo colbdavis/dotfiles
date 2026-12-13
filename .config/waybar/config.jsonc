@@ -20,7 +20,7 @@
         "custom/timer"
     ],
     "modules-center": [
-        "clock"
+        "custom/clock"
     ],
     "modules-right": [
         "custom/keymap",
@@ -41,10 +41,13 @@
         "tooltip": true,
         "escape": true
     },
-    "clock": {
-        "format": "{:%d - %H:%M}",
-        "locale": "en_US.utf8",
-        "tooltip-format": "{:%A, %d %B %Y}"
+    "custom/clock": {
+        "exec": "~/.config/waybar/scripts/clock-cjk.sh",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 30,
+        "tooltip": true,
+        "escape": true
     },
     "custom/keymap": {
         "format": "⌨ {}",
