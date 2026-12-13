@@ -203,6 +203,8 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/ProfileChooser.sh"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(browser .. " --ProfileManager"))
+-- WhatsApp (gugu) su ws 1 + Mistral (metod) su ws 2.
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("~/.local/bin/browser-launch"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("~/.config/waybar/scripts/keymap.sh toggle"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo({ action = "toggle" }))
 -- Undercover mode (separate config in ~/.config/undercover).
